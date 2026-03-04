@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOADRE ROLEPLAY | Premium FiveM Server</title>
+    <meta name="description" content="BOADRE ROLEPLAY - Realistic, Serious, Immersive GTA V Roleplay Server">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-red: #ff003c;
+            --dark-bg: #0a0a0a;
+            --glass-bg: rgba(20, 20, 20, 0.8);
+            --neon-glow: 0 0 20px rgba(255, 0, 60, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0005 50%, #0a0a0a 100%);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+                90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 0, 60, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 60, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--primary-red);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-5px);
+        }
+
+        /* Neon Effects */
+        .neon-text {
+            color: var(--primary-red);
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.8), 0 0 20px rgba(255, 0, 60, 0.4);
+        }
+
+        .neon-border {
+            border: 2px solid var(--primary-red);
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.3), inset 0 0 10px rgba(255, 0, 60, 0.1);
+        }
+
+        .neon-btn {
+            background: linear-gradient(135deg, var(--primary-red), #cc0030);
+            border: none;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .neon-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.6);
+        }
+
+        .neon-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .neon-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-logo {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            animation: pulse 2s infinite;
+            text-shadow: 0 0 20px rgba(255, 0, 60, 0.8);
+        }
+
+        .loader-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            height: 100%;
+            background: var(--primary-red);
+            width: 0%;
+            animation: load 3s ease-in-out forwards;
+            box-shadow: 0 0 10px var(--primary-red);
+        }
+
+        @keyframes load {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-red);
+            border-radius: 5px;
+        }
+
+        /* Form Styles */
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.3);
+        }
+
+        /* Status Indicator */
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: blink 2s infinite;
+        }
+
+        .status-online {
+            background: #00ff88;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        .status-offline {
+            background: #ff003c;
+            box-shadow: 0 0 10px #ff003c;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-red);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(20, 20, 20, 0.95);
+            border-left: 4px solid var(--primary-red);
+            padding: 16px 24px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Admin Panel Styles */
+        .admin-sidebar {
+            background: rgba(10, 10, 10, 0.95);
+            border-right: 1px solid rgba(255, 0, 60, 0.2);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255,0,60,0.1), rgba(255,0,60,0.05));
+            border: 1px solid rgba(255, 0, 60, 0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            border: 2px solid var(--primary-red);
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="font-orbitron loader-logo">BOADRE RP</div>
+        <div class="text-gray-400 mt-4 tracking-widest">INITIALIZING SYSTEM...</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-red-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <span class="font-orbitron text-2xl font-bold neon-text tracking-wider">BOADRE</span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link px-3 py-2">Home</a>
+                        <a href="#status" class="nav-link px-3 py-2">Server Status</a>
+                        <a href="#apply" class="nav-link px-3 py-2">Apply</a>
+                        <a href="#gallery" class="nav-link px-3 py-2">Gallery</a>
+                        <a href="#staff" class="nav-link px-3 py-2">Staff</a>
+                        <a href="#rules" class="nav-link px-3 py-2">Rules</a>
+                        <button onclick="openLoginModal()" class="neon-btn px-6 py-2 rounded-full text-sm">Login</button>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white hover:text-red-500">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 w-64 h-full bg-black z-50 p-6 md:hidden">
+            <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-white">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <div class="mt-12 space-y-6">
+                <a href="#home" class="block text-lg hover:text-red-500">Home</a>
+                <a href="#status" class="block text-lg hover:text-red-500">Server Status</a>
+                <a href="#apply" class="block text-lg hover:text-red-500">Apply</a>
+                <a href="#gallery" class="block text-lg hover:text-red-500">Gallery</a>
+                <a href="#staff" class="block text-lg hover:text-red-500">Staff</a>
+                <button onclick="openLoginModal()" class="neon-btn w-full py-3 rounded-lg">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black z-10"></div>
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1514565131-fce0801e5785?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-40"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <h1 class="font-orbitron text-6xl md:text-8xl font-black mb-6 hero-title tracking-tighter">
+                <span class="neon-text">BOADRE</span><br>
+                <span class="text-white">ROLEPLAY</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 tracking-[0.3em] uppercase font-light fade-in">
+                Realistic • Serious • Immersive RP
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in">
+                <a href="https://discord.gg/boadre" target="_blank" class="neon-btn px-8 py-4 rounded-full text-lg flex items-center gap-3 group">
+                    <i class="fab fa-discord text-2xl group-hover:rotate-12 transition-transform"></i>
+                    Join Discord
+                </a>
+                <button onclick="connectToServer()" class="glass-card px-8 py-4 rounded-full text-lg flex items-center gap-3 hover:bg-red-600/20 transition-all">
+                    <i class="fas fa-gamepad text-2xl"></i>
+                    Connect Server
+                </button>
+                <a href="#apply" class="glass-card px-8 py-4 rounded-full text-lg flex items-center gap-3 hover:bg-red-600/20 transition-all">
+                    <i class="fas fa-file-alt text-2xl"></i>
+                    Apply Now
+                </a>
+            </div>
+
+            <div class="mt-12 flex justify-center gap-8 text-sm text-gray-400 fade-in">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-users text-red-500"></i>
+                    <span id="discord-count">2,847</span> Discord Members
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-server text-red-500"></i>
+                    <span id="server-slots">128</span> Server Slots
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-clock text-red-500"></i>
+                    24/7 Uptime
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-red-500"></i>
+        </div>
+    </section>
+
+    <!-- Server Status Section -->
+    <section id="status" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-orbitron text-4xl md:text-5xl font-bold mb-4">SERVER <span class="neon-text">STATUS</span></h2>
+                <p class="text-gray-400">Real-time server information</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Status Card -->
+                <div class="glass-card rounded-2xl p-8 text-center fade-in">
+                    <div class="text-6xl mb-4">
+                        <i class="fas fa-server text-red-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Server Status</h3>
+                    <div class="flex items-center justify-center gap-2 mb-4">
+                        <span id="server-status-dot" class="status-dot status-online"></span>
+                        <span id="server-status-text" class="text-2xl font-bold text-green-400">ONLINE</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Last updated: <span id="last-update">Just now</span></p>
+                </div>
+
+                <!-- Players Card -->
+                <div class="glass-card rounded-2xl p-8 text-center fade-in">
+                    <div class="text-6xl mb-4">
+                        <i class="fas fa-users text-red-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Players Online</h3>
+                    <div class="text-4xl font-bold mb-2">
+                        <span id="current-players">0</span><span class="text-2xl text-gray-500">/<span id="max-players">128</span></span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2 mt-4">
+                        <div id="player-bar" class="bg-gradient-to-r from-red-600 to-red-400 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Connect Card -->
+                <div class="glass-card rounded-2xl p-8 text-center fade-in">
+                    <div class="text-6xl mb-4">
+                        <i class="fas fa-plug text-red-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Server Address</h3>
+                    <div class="bg-black/50 rounded-lg p-3 mb-4 font-mono text-sm break-all" id="server-ip">
+                        connect cfx.re/join/boadre-rp
+                    </div>
+                    <button onclick="copyServerIP()" class="neon-btn px-6 py-2 rounded-full text-sm w-full">
+                        <i class="fas fa-copy mr-2"></i>Copy IP
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="refreshServerStatus()" class="glass-card px-6 py-3 rounded-full hover:bg-red-600/20 transition-all">
+                    <i class="fas fa-sync-alt mr-2"></i>Refresh Status
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Section -->
+    <section id="apply" class="py-20 relative bg-black/30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-orbitron text-4xl md:text-5xl font-bold mb-4">WHITELIST <span class="neon-text">APPLICATION</span></h2>
+                <p class="text-gray-400">Apply to join our exclusive roleplay community</p>
+            </div>
+
+            <form id="applicationForm" class="glass rounded-2xl p-8 md:p-12 fade-in" onsubmit="submitApplication(event)">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-300">Full Name *</label>
+                        <input type="text" name="fullName" required class="input-field w-full px-4 py-3 rounded-lg" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-300">Age *</label>
+                        <input type="number" name="age" required min="16" class="input-field w-full px-4 py-3 rounded-lg" placeholder="18">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-300">Discord ID *</label>
+                        <input type="text" name="discordId" required class="input-field w-full px-4 py-3 rounded-lg" placeholder="username#0000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-300">Country *</label>
+                        <input type="text" name="country" required class="input-field w-full px-4 py-3 rounded-lg" placeholder="United States">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2 text-gray-300">RP Experience *</label>
+                    <select name="experience" required class="input-field w-full px-4 py-3 rounded-lg">
+                        <option value="">Select Experience Level</option>
+                        <option value="none">No Experience</option>
+                        <option value="beginner">Beginner (0-6 months)</option>
+                        <option value="intermediate">Intermediate (6-12 months)</option>
+                        <option value="advanced">Advanced (1-2 years)</option>
+                        <option value="expert">Expert (2+ years)</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2 text-gray-300">Why do you want to join BOADRE ROLEPLAY? *</label>
+                    <textarea name="reason" required rows="4" class="input-field w-full px-4 py-3 rounded-lg" placeholder="Tell us why you want to join our community..."></textarea>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-300">Character Name *</label>
+                        <input type="text" name="characterName" required class="input-field w-full px-4 py-3 rounded-lg" placeholder="Firstname Lastname">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-300">Character Age *</label>
+                        <input type="number" name="characterAge" required min="18" max="100" class="input-field w-full px-4 py-3 rounded-lg" placeholder="25">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2 text-gray-300">Character Backstory *</label>
+                    <textarea name="backstory" required rows="6" class="input-field w-full px-4 py-3 rounded-lg" placeholder="Detailed character backstory (minimum 200 characters)..."></textarea>
+                    <p class="text-xs text-gray-500 mt-1">Minimum 200 characters required</p>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-sm font-bold mb-2 text-gray-300">Screenshot (Optional)</label>
+                    <div class="border-2 border-dashed border-red-500/30 rounded-lg p-6 text-center hover:border-red-500 transition-colors cursor-pointer" onclick="document.getElementById('screenshot').click()">
+                        <i class="fas fa-cloud-upload-alt text-3xl text-red-500 mb-2"></i>
+                        <p class="text-gray-400">Click to upload screenshot</p>
+                        <input type="file" id="screenshot" name="screenshot" accept="image/*" class="hidden" onchange="handleFileSelect(this)">
+                        <p id="file-name" class="text-sm text-red-400 mt-2"></p>
+                    </div>
+                </div>
+
+                <div class="mb-6 flex items-start gap-3">
+                    <input type="checkbox" id="terms" required class="mt-1 w-5 h-5 accent-red-600">
+                    <label for="terms" class="text-sm text-gray-400">
+                        I agree to the <a href="#rules" class="text-red-500 hover:underline">Server Rules</a> and <a href="#" class="text-red-500 hover:underline">Terms of Service</a>. I understand that providing false information will result in immediate rejection.
+                    </label>
+                </div>
+
+                <button type="submit" id="submitBtn" class="neon-btn w-full py-4 rounded-lg text-lg font-bold flex items-center justify-center gap-3">
+                    <span>Submit Application</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-orbitron text-4xl md:text-5xl font-bold mb-4">PHOTO <span class="neon-text">GALLERY</span></h2>
+                <p class="text-gray-400">Moments from our server</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-xl overflow-hidden group cursor-pointer fade-in" onclick="openImageModal(this)">
+                    <div class="h-64 bg-[url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center group-hover:scale-110 transition-transform duration-500"></div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">Night Patrol</h3>
+                        <p class="text-gray-400 text-sm">LSPD cruising through Los Santos</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl overflow-hidden group cursor-pointer fade-in" onclick="openImageModal(this)">
+                    <div class="h-64 bg-[url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center group-hover:scale-110 transition-transform duration-500"></div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">Street Racing</h3>
+                        <p class="text-gray-400 text-sm">Underground racing scene</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl overflow-hidden group cursor-pointer fade-in" onclick="openImageModal(this)">
+                    <div class="h-64 bg-[url('https://images.unsplash.com/photo-1503376763036-066120622c74?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center group-hover:scale-110 transition-transform duration-500"></div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">Business District</h3>
+                        <p class="text-gray-400 text-sm">Legitimate business operations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Section -->
+    <section id="staff" class="py-20 relative bg-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-orbitron text-4xl md:text-5xl font-bold mb-4">OUR <span class="neon-text">TEAM</span></h2>
+                <p class="text-gray-400">Meet the administration team</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 text-center fade-in">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center text-3xl font-bold">
+                        BD
+                    </div>
+                    <h3 class="font-bold text-xl mb-1">Boadre</h3>
+                    <span class="inline-block px-3 py-1 bg-red-600/20 text-red-400 rounded-full text-xs font-bold mb-3">Founder</span>
+                    <p class="text-gray-400 text-sm">Server Owner & Lead Developer</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center fade-in">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-600 to-purple-900 flex items-center justify-center text-3xl font-bold">
+                        MX
+                    </div>
+                    <h3 class="font-bold text-xl mb-1">Maximus</h3>
+                    <span class="inline-block px-3 py-1 bg-purple-600/20 text-purple-400 rounded-full text-xs font-bold mb-3">Head Admin</span>
+                    <p class="text-gray-400 text-sm">Community Management</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center fade-in">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-3xl font-bold">
+                        SR
+                    </div>
+                    <h3 class="font-bold text-xl mb-1">Sarah</h3>
+                    <span class="inline-block px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-xs font-bold mb-3">Moderator</span>
+                    <p class="text-gray-400 text-sm">Support & Applications</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 text-center fade-in">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-green-600 to-green-900 flex items-center justify-center text-3xl font-bold">
+                        JV
+                    </div>
+                    <h3 class="font-bold text-xl mb-1">James</h3>
+                    <span class="inline-block px-3 py-1 bg-green-600/20 text-green-400 rounded-full text-xs font-bold mb-3">Developer</span>
+                    <p class="text-gray-400 text-sm">Script Development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-orbitron text-4xl md:text-5xl font-bold mb-4">SERVER <span class="neon-text">RULES</span></h2>
+                <p class="text-gray-400">Strictly enforced for quality RP</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card rounded-xl p-6 fade-in">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center font-bold flex-shrink-0">1</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Roleplay Over Ruleplay</h3>
+                            <p class="text-gray-400">Always prioritize realistic roleplay scenarios over strict rule interpretations. Use common sense and create engaging stories.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 fade-in">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center font-bold flex-shrink-0">2</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">No Random Deathmatch (RDM)</h3>
+                            <p class="text-gray-400">Killing without valid RP reason is strictly prohibited. All violent interactions must have proper roleplay buildup.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 fade-in">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center font-bold flex-shrink-0">3</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">No Vehicle Deathmatch (VDM)</h3>
+                            <p class="text-gray-400">Using vehicles as weapons without RP reason is forbidden. Realistic driving and accident roleplay is expected.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 fade-in">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center font-bold flex-shrink-0">4</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Metagaming Prohibited</h3>
+                            <p class="text-gray-400">Using information obtained outside of character knowledge (Discord, streams, etc.) is strictly forbidden and will result in bans.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-6 fade-in">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center font-bold flex-shrink-0">5</div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Powergaming</h3>
+                            <p class="text-gray-400">Forcing actions on other players without giving them chance to respond (/me commands) is not allowed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="py-20 relative bg-black/30">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="font-orbitron text-3xl font-bold mb-8">CONNECT WITH <span class="neon-text">US</span></h2>
+            <div class="flex justify-center gap-8 flex-wrap">
+                <a href="https://discord.gg/boadre" target="_blank" class="group">
+                    <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center group-hover:scale-110 transition-all group-hover:shadow-[0_0_20px_rgba(88,101,242,0.6)]">
+                        <i class="fab fa-discord text-2xl text-[#5865F2]"></i>
+                    </div>
+                    <span class="block mt-2 text-sm text-gray-400 group-hover:text-white">Discord</span>
+                </a>
+                <a href="#" class="group">
+                    <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center group-hover:scale-110 transition-all group-hover:shadow-[0_0_20px_rgba(255,0,0,0.6)]">
+                        <i class="fab fa-youtube text-2xl text-red-600"></i>
+                    </div>
+                    <span class="block mt-2 text-sm text-gray-400 group-hover:text-white">YouTube</span>
+                </a>
+                <a href="#" class="group">
+                    <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center group-hover:scale-110 transition-all group-hover:shadow-[0_0_20px_rgba(0,0,0,0.6)]">
+                        <i class="fab fa-tiktok text-2xl text-white"></i>
+                    </div>
+                    <span class="block mt-2 text-sm text-gray-400 group-hover:text-white">TikTok</span>
+                </a>
+                <a href="#" class="group">
+                    <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center group-hover:scale-110 transition-all group-hover:shadow-[0_0_20px_rgba(228,64,95,0.6)]">
+                        <i class="fab fa-instagram text-2xl text-[#E4405F]"></i>
+                    </div>
+                    <span class="block mt-2 text-sm text-gray-400 group-hover:text-white">Instagram</span>
+                </a>
+                <a href="#" class="group">
+                    <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center group-hover:scale-110 transition-all group-hover:shadow-[0_0_20px_rgba(24,119,242,0.6)]">
+                        <i class="fab fa-facebook text-2xl text-[#1877F2]"></i>
+                    </div>
+                    <span class="block mt-2 text-sm text-gray-400 group-hover:text-white">Facebook</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-red-900/20 py-12 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="font-orbitron text-2xl font-bold neon-text mb-4">BOADRE RP</h3>
+                    <p class="text-gray-400 text-sm">Premium FiveM roleplay server offering realistic, serious, and immersive GTA V roleplay experience.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-red-500 transition-colors">Home</a></li>
+                        <li><a href="#apply" class="hover:text-red-500 transition-colors">Apply</a></li>
+                        <li><a href="#rules" class="hover:text-red-500 transition-colors">Rules</a></li>
+                        <li><a href="#staff" class="hover:text-red-500 transition-colors">Staff</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-red-500 transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Newsletter</h4>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Enter email" class="input-field px-4 py-2 rounded-lg text-sm flex-1">
+                        <button class="neon-btn px-4 py-2 rounded-lg text-sm">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 BOADRE ROLEPLAY. All rights reserved. Not affiliated with Rockstar Games or Take-Two Interactive.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-orbitron text-2xl font-bold">LOGIN</h2>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2 text-gray-300">Email / Username</label>
+                    <input type="text" name="username" required class="input-field w-full px-4 py-3 rounded-lg" placeholder="Enter your credentials">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2 text-gray-300">Password</label>
+                    <input type="password" name="password" required class="input-field w-full px-4 py-3 rounded-lg" placeholder="••••••••">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <label class="flex items-center text-sm text-gray-400">
+                        <input type="checkbox" class="mr-2 accent-red-600"> Remember me
+                    </label>
+                    <a href="#" class="text-sm text-red-500 hover:underline">Forgot password?</a>
+                </div>
+                <button type="submit" class="neon-btn w-full py-3 rounded-lg font-bold mb-4">Sign In</button>
+                <p class="text-center text-gray-400 text-sm">
+                    Don't have an account? <a href="#" onclick="showRegister()" class="text-red-500 hover:underline">Register</a>
+                </p>
+            </form>
+
+            <!-- Admin Panel Button (Hidden by default, shown when logged in as admin) -->
+            <div id="adminPanelBtn" class="hidden mt-4 pt-4 border-t border-gray-700">
+                <button onclick="openAdminPanel()" class="w-full py-3 bg-purple-600 hover:bg-purple-700 rounded-lg font-bold transition-colors">
+                    <i class="fas fa-cog mr-2"></i>Open Admin Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminPanel" class="modal">
+        <div class="modal-content w-full max-w-6xl max-h-[90vh] overflow-hidden">
+            <div class="flex h-full">
+                <!-- Sidebar -->
+                <div class="w-64 admin-sidebar p-6 hidden md:block">
+                    <h2 class="font-orbitron text-xl font-bold mb-8 neon-text">ADMIN PANEL</h2>
+                    <nav class="space-y-2">
+                        <button onclick="showAdminTab('dashboard')" class="admin-nav w-full text-left px-4 py-3 rounded-lg bg-red-600/20 text-red-400 font-bold">
+                            <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
+                        </button>
+                        <button onclick="showAdminTab('applications')" class="admin-nav w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 text-gray-300 transition-colors">
+                            <i class="fas fa-file-alt mr-3"></i>Applications
+                        </button>
+                        <button onclick="showAdminTab('users')" class="admin-nav w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 text-gray-300 transition-colors">
+                            <i class="fas fa-users mr-3"></i>Users
+                        </button>
+                        <button onclick="showAdminTab('logs')" class="admin-nav w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 text-gray-300 transition-colors">
+                            <i class="fas fa-history mr-3"></i>Logs
+                        </button>
+                        <button onclick="showAdminTab('announcements')" class="admin-nav w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 text-gray-300 transition-colors">
+                            <i class="fas fa-bullhorn mr-3"></i>Announcements
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Content -->
+                <div class="flex-1 p-6 overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 id="adminTitle" class="text-2xl font-bold">Dashboard</h3>
+                        <button onclick="closeAdminPanel()" class="text-gray-400 hover:text-white">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Dashboard Tab -->
+                    <div id="tab-dashboard" class="admin-tab">
+                        <div class="grid md:grid-cols-4 gap-4 mb-6">
+                            <div class="stat-card p-4 rounded-xl">
+                                <div class="text-gray-400 text-sm">Total Users</div>
+                                <div class="text-2xl font-bold" id="stat-total-users">1,247</div>
+                            </div>
+                            <div class="stat-card p-4 rounded-xl">
+                                <div class="text-gray-400 text-sm">Pending Apps</div>
+                                <div class="text-2xl font-bold text-yellow-400" id="stat-pending-apps">12</div>
+                            </div>
+                            <div class="stat-card p-4 rounded-xl">
+                                <div class="text-gray-400 text-sm">Online Players</div>
+                                <div class="text-2xl font-bold text-green-400" id="stat-online-players">0</div>
+                            </div>
+                            <div class="stat-card p-4 rounded-xl">
+                                <div class="text-gray-400 text-sm">Server Uptime</div>
+                                <div class="text-2xl font-bold text-blue-400">99.9%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card rounded-xl p-6 mb-6">
+                            <h4 class="font-bold mb-4">Application Statistics</h4>
+                            <canvas id="statsChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Applications Tab -->
+                    <div id="tab-applications" class="admin-tab hidden">
+                        <div class="flex gap-4 mb-4">
+                            <button onclick="filterApps('all')" class="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-bold">All</button>
+                            <button onclick="filterApps('pending')" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-sm">Pending</button>
+                            <button onclick="filterApps('approved')" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-sm">Approved</button>
+                            <button onclick="filterApps('rejected')" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-sm">Rejected</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="border-b border-gray-700">
+                                    <tr>
+                                        <th class="pb-3 text-gray-400 font-medium">ID</th>
+                                        <th class="pb-3 text-gray-400 font-medium">Name</th>
+                                        <th class="pb-3 text-gray-400 font-medium">Discord</th>
+                                        <th class="pb-3 text-gray-400 font-medium">Date</th>
+                                        <th class="pb-3 text-gray-400 font-medium">Status</th>
+                                        <th class="pb-3 text-gray-400 font-medium">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="applications-table" class="text-sm">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Users Tab -->
+                    <div id="tab-users" class="admin-tab hidden">
+                        <div class="flex justify-between mb-4">
+                            <input type="text" placeholder="Search users..." class="input-field px-4 py-2 rounded-lg w-64">
+                            <button onclick="showToast('User search feature coming soon')" class="neon-btn px-4 py-2 rounded-lg text-sm">
+                                <i class="fas fa-ban mr-2"></i>Ban User
+                            </button>
+                        </div>
+                        <div class="space-y-2" id="users-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Logs Tab -->
+                    <div id="tab-logs" class="admin-tab hidden">
+                        <div class="glass-card rounded-xl p-4 h-96 overflow-y-auto font-mono text-xs space-y-2" id="logs-container">
+                            <div class="text-green-400">[2026-03-04 14:23:15] Server started successfully</div>
+                            <div class="text-blue-400">[2026-03-04 14:25:22] New application submitted #APP-001</div>
+                            <div class="text-yellow-400">[2026-03-04 14:30:45] User login: admin_boadre</div>
+                            <div class="text-red-400">[2026-03-04 14:32:10] Failed login attempt: unknown_user</div>
+                        </div>
+                    </div>
+
+                    <!-- Announcements Tab -->
+                    <div id="tab-announcements" class="admin-tab hidden">
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2">New Announcement</label>
+                            <textarea id="announcement-text" rows="4" class="input-field w-full px-4 py-3 rounded-lg" placeholder="Enter announcement message..."></textarea>
+                        </div>
+                        <div class="flex gap-4">
+                            <button onclick="postAnnouncement()" class="neon-btn px-6 py-3 rounded-lg font-bold">
+                                <i class="fas fa-paper-plane mr-2"></i>Post to Discord
+                            </button>
+                            <button onclick="showToast('Announcement saved as draft')" class="glass-card px-6 py-3 rounded-lg hover:bg-white/10">
+                                Save Draft
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeImageModal()">
+        <div class="modal-content max-w-4xl bg-transparent border-none" onclick="event.stopPropagation()">
+            <button onclick="closeImageModal()" class="absolute top-4 right-4 text-white bg-black/50 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" src="" alt="Gallery Image" class="w-full rounded-lg shadow-2xl">
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-400 text-xl"></i>
+            <span id="toast-message">Operation successful</span>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            DISCORD_WEBHOOK_URL: 'YOUR_DISCORD_WEBHOOK_URL_HERE', // Replace with actual webhook
+            FIVEM_SERVER_CODE: 'boadre-rp', // Replace with actual server code
+            API_REFRESH_INTERVAL: 60000 // 60 seconds
+        };
+
+        // State Management
+        let currentUser = null;
+        let applications = [];
+        let users = [
+            { id: 1, username: 'admin_boadre', role: 'admin', status: 'online' },
+            { id: 2, username: 'mod_sarah', role: 'moderator', status: 'offline' },
+            { id: 3, username: 'dev_james', role: 'developer', status: 'online' }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+            initScrollAnimations();
+            initLoader();
+            refreshServerStatus();
+            setInterval(refreshServerStatus, CONFIG.API_REFRESH_INTERVAL);
+            loadMockApplications();
+        });
+
+        // Particle System
+        function initParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Loader
+        function initLoader() {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 3000);
+        }
+
+        // Scroll Animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.querySelector('.mobile-menu').classList.toggle('active');
+        }
+
+        // Server Status
+        async function refreshServerStatus() {
+            try {
+                // Using a CORS proxy or direct API call would go here
+                // For demo purposes, simulating live data
+                const mockData = {
+                    online: true,
+                    players: Math.floor(Math.random() * 80) + 20,
+                    maxPlayers: 128,
+                    hostname: 'BOADRE ROLEPLAY | Serious RP | Whitelist',
+                    ip: 'connect cfx.re/join/boadre-rp'
+                };
+
+                updateServerUI(mockData);
+            } catch (error) {
+                console.error('Failed to fetch server status:', error);
+                showToast('Failed to refresh server status', 'error');
+            }
+        }
+
+        function updateServerUI(data) {
+            const statusDot = document.getElementById('server-status-dot');
+            const statusText = document.getElementById('server-status-text');
+            const currentPlayers = document.getElementById('current-players');
+            const maxPlayers = document.getElementById('max-players');
+            const playerBar = document.getElementById('player-bar');
+            const lastUpdate = document.getElementById('last-update');
+
+            if (data.online) {
+                statusDot.className = 'status-dot status-online';
+                statusText.textContent = 'ONLINE';
+                statusText.className = 'text-2xl font-bold text-green-400';
+            } else {
+                statusDot.className = 'status-dot status-offline';
+                statusText.textContent = 'OFFLINE';
+                statusText.className = 'text-2xl font-bold text-red-500';
+            }
+
+            currentPlayers.textContent = data.players;
+            maxPlayers.textContent = data.maxPlayers;
+            
+            const percentage = (data.players / data.maxPlayers) * 100;
+            playerBar.style.width = percentage + '%';
+            
+            const now = new Date();
+            lastUpdate.textContent = now.toLocaleTimeString();
+        }
+
+        function copyServerIP() {
+            const ip = document.getElementById('server-ip').textContent.trim();
+            navigator.clipboard.writeText(ip).then(() => {
+                showToast('Server IP copied to clipboard!');
+            });
+        }
+
+        function connectToServer() {
+            window.location.href = 'fivem://connect/cfx.re/join/boadre-rp';
+            showToast('Launching FiveM...');
+        }
+
+        // Application System
+        function handleFileSelect(input) {
+            const fileName = document.getElementById('file-name');
+            if (input.files && input.files[0]) {
+                fileName.textContent = 'Selected: ' + input.files[0].name;
+            }
+        }
+
+        async function submitApplication(e) {
+            e.preventDefault();
+            const form = e.target;
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Validation
+            const backstory = form.backstory.value;
+            if (backstory.length < 200) {
+                showToast('Character backstory must be at least 200 characters', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+            const formData = {
+                id: 'APP-' + Date.now(),
+                fullName: form.fullName.value,
+                age: form.age.value,
+                discordId: form.discordId.value,
+                country: form.country.value,
+                experience: form.experience.value,
+                reason: form.reason.value,
+                characterName: form.characterName.value,
+                characterAge: form.characterAge.value,
+                backstory: form.backstory.value,
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            try {
+                // Send to Discord Webhook
+                await sendDiscordWebhook(formData);
+                
+                // Save to local storage (simulating database)
+                applications.push(formData);
+                localStorage.setItem('applications', JSON.stringify(applications));
+                
+                // Show success
+                showToast('Application submitted successfully! Check your Discord.');
+                form.reset();
+                document.getElementById('file-name').textContent = '';
+                
+                // Add log entry
+                addLogEntry(`New application submitted ${formData.id}`);
+            } catch (error) {
+                showToast('Error submitting application. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>Submit Application</span><i class="fas fa-paper-plane"></i>';
+            }
+        }
+
+        async function sendDiscordWebhook(data) {
+            const embed = {
+                embeds: [{
+                    title: '📝 New Whitelist Application',
+                    description: `Application ID: ${data.id}`,
+                    color: 15158332, // Red color
+                    fields: [
+                        { name: '👤 Full Name', value: data.fullName, inline: true },
+                        { name: '🎂 Age', value: data.age, inline: true },
+                        { name: '💬 Discord', value: data.discordId, inline: true },
+                        { name: '🌍 Country', value: data.country, inline: true },
+                        { name: '🎯 Experience', value: data.experience, inline: true },
+                        { name: '🎭 Character', value: `${data.characterName} (${data.characterAge} years)`, inline: true },
+                        { name: '❓ Reason to Join', value: data.reason, inline: false },
+                        { name: '📖 Character Backstory', value: data.backstory.substring(0, 1024), inline: false }
+                    ],
+                    footer: {
+                        text: 'BOADRE ROLEPLAY Application System',
+                        icon_url: 'https://cdn.discordapp.com/embed/avatars/0.png'
+                    },
+                    timestamp: data.timestamp
+                }]
+            };
+
+            // In production, this would be a real API call
+            console.log('Sending to Discord:', embed);
+            
+            // Simulating webhook delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // If you have a real webhook URL, uncomment below:
+            /*
+            const response = await fetch(CONFIG.DISCORD_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(embed)
+            });
+            
+            if (!response.ok) throw new Error('Webhook failed');
+            */
+        }
+
+        // Admin Panel Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = e.target.username.value;
+            const password = e.target.password.value;
+
+            // Simple mock authentication
+            if (username === 'admin' && password === 'admin123') {
+                currentUser = { username: 'admin_boadre', role: 'admin' };
+                document.getElementById('adminPanelBtn').classList.remove('hidden');
+                showToast('Welcome back, Administrator!');
+                closeLoginModal();
+                setTimeout(() => openAdminPanel(), 500);
+            } else {
+                showToast('Invalid credentials', 'error');
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adminPanel').classList.add('active');
+            initCharts();
+            renderApplications();
+            renderUsers();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+
+        function showAdminTab(tab) {
+            // Hide all tabs
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            
+            // Update title
+            const titles = {
+                dashboard: 'Dashboard',
+                applications: 'Applications',
+                users: 'User Management',
+                logs: 'System Logs',
+                announcements: 'Announcements'
+            };
+            document.getElementById('adminTitle').textContent = titles[tab];
+            
+            // Update nav styling
+            document.querySelectorAll('.admin-nav').forEach(btn => {
+                btn.classList.remove('bg-red-600/20', 'text-red-400', 'font-bold');
+                btn.classList.add('text-gray-300');
+            });
+            event.target.closest('button').classList.add('bg-red-600/20', 'text-red-400', 'font-bold');
+            event.target.closest('button').classList.remove('text-gray-300');
+        }
+
+        function initCharts() {
+            const ctx = document.getElementById('statsChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Applications',
+                        data: [12, 19, 15, 25, 22, 30, 28],
+                        borderColor: '#ff003c',
+                        backgroundColor: 'rgba(255, 0, 60, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { labels: { color: 'white' } }
+                    },
+                    scales: {
+                        y: { 
+                            ticks: { color: 'rgba(255,255,255,0.5)' },
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        },
+                        x: { 
+                            ticks: { color: 'rgba(255,255,255,0.5)' },
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function loadMockApplications() {
+            const saved = localStorage.getItem('applications');
+            if (saved) {
+                applications = JSON.parse(saved);
+            } else {
+                applications = [
+                    { id: 'APP-001', fullName: 'John Doe', discordId: 'johndoe#1234', timestamp: new Date().toISOString(), status: 'pending' },
+                    { id: 'APP-002', fullName: 'Jane Smith', discordId: 'janesmith#5678', timestamp: new Date().toISOString(), status: 'approved' }
+                ];
+            }
+        }
+
+        function renderApplications(filter = 'all') {
+            const tbody = document.getElementById('applications-table');
+            tbody.innerHTML = '';
+            
+            const filtered = filter === 'all' ? applications : applications.filter(a => a.status === filter);
+            
+            filtered.forEach(app => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-800 hover:bg-white/5';
+                row.innerHTML = `
+                    <td class="py-3 text-red-400">${app.id}</td>
+                    <td class="py-3">${app.fullName}</td>
+                    <td class="py-3 text-gray-400">${app.discordId}</td>
+                    <td class="py-3 text-gray-400">${new Date(app.timestamp).toLocaleDateString()}</td>
+                    <td class="py-3">
+                        <span class="px-2 py-1 rounded text-xs font-bold ${getStatusColor(app.status)}">${app.status.toUpperCase()}</span>
+                    </td>
+                    <td class="py-3">
+                        <button onclick="viewApplication('${app.id}')" class="text-blue-400 hover:text-blue-300 mr-2"><i class="fas fa-eye"></i></button>
+                        <button onclick="updateAppStatus('${app.id}', 'approved')" class="text-green-400 hover:text-green-300 mr-2"><i class="fas fa-check"></i></button>
+                        <button onclick="updateAppStatus('${app.id}', 'rejected')" class="text-red-400 hover:text-red-300"><i class="fas fa-times"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                pending: 'bg-yellow-500/20 text-yellow-400',
+                approved: 'bg-green-500/20 text-green-400',
+                rejected: 'bg-red-500/20 text-red-400'
+            };
+            return colors[status] || 'bg-gray-500/20 text-gray-400';
+        }
+
+        function filterApps(status) {
+            renderApplications(status);
+        }
+
+        function updateAppStatus(id, status) {
+            const app = applications.find(a => a.id === id);
+            if (app) {
+                app.status = status;
+                localStorage.setItem('applications', JSON.stringify(applications));
+                renderApplications();
+                addLogEntry(`Application ${id} ${status} by ${currentUser?.username || 'admin'}`);
+                showToast(`Application ${status} successfully`);
+            }
+        }
+
+        function viewApplication(id) {
+            const app = applications.find(a => a.id === id);
+            if (app) {
+                alert(`Application Details:\n\nName: ${app.fullName}\nDiscord: ${app.discordId}\nCharacter: ${app.characterName}\n\nBackstory:\n${app.backstory}`);
+            }
+        }
+
+        function renderUsers() {
+            const container = document.getElementById('users-list');
+            container.innerHTML = '';
+            
+            users.forEach(user => {
+                const div = document.createElement('div');
+                div.className = 'glass-card rounded-lg p-4 flex items-center justify-between';
+                div.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center font-bold">
+                            ${user.username.substring(0, 2).toUpperCase()}
+                        </div>
+                        <div>
+                            <div class="font-bold">${user.username}</div>
+                            <div class="text-xs text-gray-400 capitalize">${user.role}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full ${user.status === 'online' ? 'bg-green-400' : 'bg-gray-500'}"></span>
+                        <button onclick="showToast('User management features coming soon')" class="text-gray-400 hover:text-white">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addLogEntry(message) {
+            const container = document.getElementById('logs-container');
+            const time = new Date().toLocaleString();
+            const entry = document.createElement('div');
+            entry.className = 'text-blue-400';
+            entry.textContent = `[${time}] ${message}`;
+            container.insertBefore(entry, container.firstChild);
+        }
+
+        function postAnnouncement() {
+            const text = document.getElementById('announcement-text').value;
+            if (!text) {
+                showToast('Please enter announcement text', 'error');
+                return;
+            }
+            
+            // Send to Discord
+            const payload = {
+                content:
